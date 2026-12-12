@@ -2,12 +2,22 @@
 
 Review outbound network access in Git. Capture destinations, seal a JSON lockfile and flag new endpoints before a change ships.
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [CLI](cmd/egress-lock/main.go) · [Tests](tests/egress_lock_test.go) · [CI](../../actions)
+[Local simulator](#local-simulator) · [Quick start](#quick-start) · [Architecture](#architecture) · [CLI](cmd/egress-lock/main.go) · [Tests](tests/egress_lock_test.go) · [CI](https://github.com/SativusCrocus/Egress-Lock/actions)
 
 ![Egress Lock policy review and runtime paths](docs/workflow.svg)
 
 > [!WARNING]
 > **Experimental runtime.** The CLI can fall back to an in-memory mock if the eBPF object is missing or loading fails. The reported tier describes host capabilities. It does not confirm active enforcement. Keep independent network controls in place.
+
+## Local simulator
+
+After downloading the repository, open [web/index.html](web/index.html) in a browser. Keep the `docs` and `web` folders together. No build or account is required.
+
+1. Choose **S3 traffic**, **Metadata probe** or **Clean deploy** to explore a sample.
+2. Choose **Edit JSON** to compare your own policies. Audit events augment the baseline. Raw hostname logs use a best-effort parser that defaults to TCP port 443.
+3. Export the review as JSON. It may contain internal hostnames. Treat it as sensitive.
+
+The browser compares endpoint identities locally. It does not load kernel programs or collect live telemetry. Cost estimates use editable assumptions. The CLI remains the reference for CI decisions.
 
 ## Quick start
 

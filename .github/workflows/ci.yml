@@ -52,3 +52,18 @@ jobs:
 
       - name: Probe runner kernel capabilities
         run: ./bin/egress-lock probe --json
+
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install browser test dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install playwright==1.51.0
+          .venv/bin/playwright install --with-deps chromium
+      - name: Test local simulator across three viewport widths
+        run: .venv/bin/python tests/browser.py
