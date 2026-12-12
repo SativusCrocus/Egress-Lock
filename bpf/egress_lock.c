@@ -123,16 +123,32 @@ static __always_inline __u32 fnv1a_u64(__u32 hash, __u64 val) {
 }
 
 static __always_inline __u32 fnv1a_bytes(__u32 hash, const char *buf, int max_len) {
-	#pragma unroll
-	for (int i = 0; i < 64; i++) {
-		if (i >= max_len)
-			break;
-		__u8 b = (__u8)buf[i];
-		if (b == 0)
-			break;
-		hash ^= b;
-		hash *= FNV1A_PRIME;
-	}
+	// Keep constant stack offsets even when Clang declines to unroll a loop
+	// with early exits. Stop at the same length limit or first NUL byte.
+#define HASH_BYTE(i) do { \
+	if ((i) >= max_len) \
+		return hash; \
+	__u8 b = (__u8)buf[(i)]; \
+	if (b == 0) \
+		return hash; \
+	hash = (hash ^ b) * FNV1A_PRIME; \
+} while (0)
+#define HASH_EIGHT(i) do { \
+	HASH_BYTE((i) + 0); HASH_BYTE((i) + 1); \
+	HASH_BYTE((i) + 2); HASH_BYTE((i) + 3); \
+	HASH_BYTE((i) + 4); HASH_BYTE((i) + 5); \
+	HASH_BYTE((i) + 6); HASH_BYTE((i) + 7); \
+} while (0)
+	HASH_EIGHT(0);
+	HASH_EIGHT(8);
+	HASH_EIGHT(16);
+	HASH_EIGHT(24);
+	HASH_EIGHT(32);
+	HASH_EIGHT(40);
+	HASH_EIGHT(48);
+	HASH_EIGHT(56);
+#undef HASH_EIGHT
+#undef HASH_BYTE
 	return hash;
 }
 
