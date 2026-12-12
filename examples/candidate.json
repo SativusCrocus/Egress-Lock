@@ -1,0 +1,1 @@
+{"schema_version":"1","rules":[{"fqdn":"api.example.org","port":443,"proto":"tcp","binary_ref":"worker"},{"fqdn":"s3.us-east-1.amazonaws.com","port":443,"proto":"tcp","binary_ref":"worker"}]}

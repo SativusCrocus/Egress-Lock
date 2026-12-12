@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build CO-RE eBPF + Go Tests (Ubuntu 24.04)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Go 1.24
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Install eBPF CO-RE toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang llvm libbpf-dev linux-libc-dev
+
+      - name: Compile CO-RE eBPF object (strictly zero BPF_PROG_TYPE_LSM)
+        run: |
+          clang -O2 -g -Wall -Werror -target bpf \
+            -I./bpf -I/usr/include/$(uname -m)-linux-gnu \
+            -c bpf/egress_lock.c -o bpf/egress_lock.o
+          llvm-objdump -h bpf/egress_lock.o
+
+      - name: Verify zero BPF_PROG_TYPE_LSM references
+        run: |
+          if grep -rn "SEC(\"lsm/" bpf/; then
+            echo "ERROR: BPF_PROG_TYPE_LSM is forbidden for late-2026 kernel portability"
+            exit 1
+          fi
+
+      - name: Build single binary
+        run: |
+          go build -ldflags="-s -w" -o ./bin/egress-lock ./cmd/egress-lock
+          ls -lh ./bin/egress-lock
+
+      - name: Run unit & integration test suite
+        run: go test -v -race -count=1 ./...
+
+      - name: Probe runner kernel capabilities
+        run: ./bin/egress-lock probe --json

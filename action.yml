@@ -1,0 +1,91 @@
+name: 'egress-lock Drift & NAT Cost Gate'
+description: 'Compile and diff container egress.lock.json on Pull Requests, flagging net-new endpoints, $45/TB AWS NAT Gateway S3/DynamoDB leaks, and blocked 169.254.169.254 metadata probes.'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  lockfile:
+    description: 'Path to committed egress.lock.json'
+    required: false
+    default: 'egress.lock.json'
+  candidate:
+    description: 'Path to newly learned candidate lockfile (optional if audit-log is set)'
+    required: false
+    default: ''
+  audit-log:
+    description: 'Path to audit-canary JSONL log to diff against lockfile'
+    required: false
+    default: ''
+  fail-on-drift:
+    description: 'Fail the workflow if net-new endpoints or metadata probes are detected'
+    required: false
+    default: 'true'
+  comment-pr:
+    description: 'Post a compact Markdown drift report on Pull Requests'
+    required: false
+    default: 'false'
+
+outputs:
+  drift-markdown:
+    description: 'Rendered Markdown drift report'
+    value: ${{ steps.diff.outputs.report }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Build egress-lock binary
+      shell: bash
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        go build -ldflags="-s -w" -o /usr/local/bin/egress-lock ./cmd/egress-lock
+
+    - name: Run egress-lock diff
+      id: diff
+      shell: bash
+      env:
+        LOCK: ${{ inputs.lockfile }}
+        CANDIDATE: ${{ inputs.candidate }}
+        AUDIT: ${{ inputs.audit-log }}
+        FAIL: ${{ inputs.fail-on-drift }}
+      run: |
+        ARGS=(diff --lock "$LOCK" --format markdown)
+        if [ -n "$CANDIDATE" ]; then
+          ARGS+=(--candidate "$CANDIDATE")
+        fi
+        if [ -n "$AUDIT" ]; then
+          ARGS+=(--audit-log "$AUDIT")
+        fi
+        if [ "$FAIL" = "true" ]; then
+          ARGS+=(--fail-on-drift)
+        fi
+
+        set +e
+        REPORT=$(egress-lock "${ARGS[@]}")
+        EXIT_CODE=$?
+        set -e
+
+        delimiter=$(cat /proc/sys/kernel/random/uuid)
+        {
+          echo "report<<$delimiter"
+          printf '%s\n' "$REPORT"
+          echo "$delimiter"
+        } >> "$GITHUB_OUTPUT"
+
+        printf '%s\n' "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+        echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+
+    - name: Post compact PR comment on egress drift
+      if: ${{ inputs.comment-pr == 'true' && github.event_name == 'pull_request' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        REPORT_BODY: ${{ steps.diff.outputs.report }}
+      run: |
+        gh pr comment "$PR_NUMBER" --body "$REPORT_BODY"
+
+    - name: Enforce fail-on-drift exit code
+      if: ${{ steps.diff.outputs.exit_code != '0' }}
+      shell: bash
+      run: exit "${{ steps.diff.outputs.exit_code }}"
