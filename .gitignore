@@ -1,0 +1,22 @@
+# Binaries
+/egress-lock
+/bin/
+*.o
+*.test
+*.out
+coverage.txt
+
+# Generated bpf2go artifacts (rebuilt via make bpf)
+# Keep checked-in stubs or rebuild in CI
+
+# Local runtime artifacts
+*.audit.jsonl
+*.learned.json
+.DS_Store
+
+.env
+.env.*
+*.pem
+*.key
+*.jsonl
+web/LAUNCH_PLAYBOOK.md
