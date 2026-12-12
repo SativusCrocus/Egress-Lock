@@ -1,21 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" role="img" aria-labelledby="title">
 <title id="title">Egress Lock. Learn, seal and review policy. At runtime, probe, load policy and evaluate sockets.</title>
 <style>text{font-family:system-ui,sans-serif;fill:#f4f8ff;font-weight:600;font-size:19px}.small{font:14px monospace;fill:#afbed2}.flow{stroke-dasharray:7 11;animation:send 1s linear infinite}@keyframes send{to{stroke-dashoffset:-36}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
-<rect width="1000" height="340" rx="22" fill="#0c1629"/>
-<path d="M40 32l21-9 21 9v15Q80 65 61 74Q42 65 40 47Z" fill="#75f2cb"/>
-<path d="M50 47h21m-9-9 9 9-9 9" stroke="#0c1629" stroke-width="4" fill="none"/>
+<rect width="1000" height="340" rx="22" fill="#111214"/>
+<path transform="translate(32 29) scale(.8)" d="M24 0h44l-8 12H16Zm-8 18h44l-8 12H8ZM8 36h44l-8 12H0Z" fill="#fa520a"/>
 <text x="98" y="61" style="font-size:38px;letter-spacing:-1.5px">Egress Lock</text>
 <text x="958" y="55" text-anchor="end" class="small">NETWORK POLICY  /  v1</text>
-<text x="40" y="153" class="small" style="fill:#75f2cb;letter-spacing:2px">REVIEW</text>
-<rect x="162" y="102" width="224" height="92" rx="12" fill="#15233a" stroke="#34445e"/><circle cx="186" cy="136" r="5" fill="#75f2cb"/><text x="202" y="142">Learn</text><text x="202" y="168" class="small">Proxy + DNS</text>
-<path d="M386 148h60" class="flow" stroke="#75f2cb" stroke-width="3"/><path d="M434 141l12 7-12 7" fill="#75f2cb"/>
-<rect x="448" y="102" width="224" height="92" rx="12" fill="#15233a" stroke="#34445e"/><circle cx="472" cy="136" r="5" fill="#75f2cb"/><text x="488" y="142">Seal</text><text x="488" y="168" class="small">Sort + SHA-256</text>
-<path d="M672 148h60" class="flow" stroke="#75f2cb" stroke-width="3"/><path d="M720 141l12 7-12 7" fill="#75f2cb"/>
-<rect x="734" y="102" width="224" height="92" rx="12" fill="#15233a" stroke="#34445e"/><circle cx="758" cy="136" r="5" fill="#75f2cb"/><text x="774" y="142">Diff</text><text x="774" y="168" class="small">Review PR changes</text>
-<text x="40" y="272" class="small" style="fill:#a49aff;letter-spacing:2px">RUNTIME</text>
-<rect x="162" y="221" width="224" height="92" rx="12" fill="#15233a" stroke="#34445e"/><circle cx="186" cy="255" r="5" fill="#a49aff"/><text x="202" y="261">Probe</text><text x="202" y="287" class="small">Host capabilities</text>
-<path d="M386 267h60" class="flow" stroke="#a49aff" stroke-width="3"/><path d="M434 260l12 7-12 7" fill="#a49aff"/>
-<rect x="448" y="221" width="224" height="92" rx="12" fill="#15233a" stroke="#34445e"/><circle cx="472" cy="255" r="5" fill="#a49aff"/><text x="488" y="261">Hydrate</text><text x="488" y="287" class="small">Rules + DNS</text>
-<path d="M672 267h60" class="flow" stroke="#a49aff" stroke-width="3"/><path d="M720 260l12 7-12 7" fill="#a49aff"/>
-<rect x="734" y="221" width="224" height="92" rx="12" fill="#15233a" stroke="#34445e"/><circle cx="758" cy="255" r="5" fill="#a49aff"/><text x="774" y="261">Evaluate</text><text x="774" y="287" class="small">Backend dependent</text>
+<text x="40" y="153" class="small" style="fill:#ff8856;letter-spacing:2px">REVIEW</text>
+<rect x="162" y="102" width="224" height="92" rx="12" fill="#242629" stroke="#424447"/><circle cx="186" cy="136" r="5" fill="#ff8856"/><text x="202" y="142">Learn</text><text x="202" y="168" class="small">Proxy + DNS</text>
+<path d="M386 148h60" class="flow" stroke="#ff8856" stroke-width="3"/><path d="M434 141l12 7-12 7" fill="#ff8856"/>
+<rect x="448" y="102" width="224" height="92" rx="12" fill="#242629" stroke="#424447"/><circle cx="472" cy="136" r="5" fill="#ff8856"/><text x="488" y="142">Seal</text><text x="488" y="168" class="small">Sort + SHA-256</text>
+<path d="M672 148h60" class="flow" stroke="#ff8856" stroke-width="3"/><path d="M720 141l12 7-12 7" fill="#ff8856"/>
+<rect x="734" y="102" width="224" height="92" rx="12" fill="#242629" stroke="#424447"/><circle cx="758" cy="136" r="5" fill="#ff8856"/><text x="774" y="142">Diff</text><text x="774" y="168" class="small">Review PR changes</text>
+<text x="40" y="272" class="small" style="fill:#ffd1b8;letter-spacing:2px">RUNTIME</text>
+<rect x="162" y="221" width="224" height="92" rx="12" fill="#242629" stroke="#424447"/><circle cx="186" cy="255" r="5" fill="#ffd1b8"/><text x="202" y="261">Probe</text><text x="202" y="287" class="small">Host capabilities</text>
+<path d="M386 267h60" class="flow" stroke="#ffd1b8" stroke-width="3"/><path d="M434 260l12 7-12 7" fill="#ffd1b8"/>
+<rect x="448" y="221" width="224" height="92" rx="12" fill="#242629" stroke="#424447"/><circle cx="472" cy="255" r="5" fill="#ffd1b8"/><text x="488" y="261">Hydrate</text><text x="488" y="287" class="small">Rules + DNS</text>
+<path d="M672 267h60" class="flow" stroke="#ffd1b8" stroke-width="3"/><path d="M720 260l12 7-12 7" fill="#ffd1b8"/>
+<rect x="734" y="221" width="224" height="92" rx="12" fill="#242629" stroke="#424447"/><circle cx="758" cy="255" r="5" fill="#ffd1b8"/><text x="774" y="261">Evaluate</text><text x="774" y="287" class="small">Backend dependent</text>
 </svg>

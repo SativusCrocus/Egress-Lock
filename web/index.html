@@ -10,43 +10,29 @@
 </head>
 <body>
 <header><nav>
-<a class="brand" href="#"><svg viewBox="0 0 40 44" width="32" height="36" aria-hidden="true"><path fill="currentColor" d="M2 8 20 1 38 8V21Q37 35 20 43Q3 35 2 21Z"/><path d="M10 21h19m-8-8 8 8-8 8" fill="none" stroke="#081514" stroke-width="4"/></svg>Egress Lock</a>
-<div class="links"><a href="#review">Policy diff</a><a href="#cost">Cost model</a><a href="#guide">Architecture</a><a href="#plans">Plans</a></div>
+<a class="brand" href="#"><svg viewBox="0 0 68 48" width="38" height="30" aria-hidden="true"><path d="M24 0h44l-8 12H16Zm-8 18h44l-8 12H8ZM8 36h44l-8 12H0Z" fill="#fa520a"/></svg>Egress Lock</a>
+<a href="#guide" class="navguide">Documentation</a>
 <button id="theme" aria-label="Switch colour theme">☼</button>
-<a class="btn" href="https://github.com/SativusCrocus/Egress-Lock">GitHub ↗</a>
+<a class="github" href="https://github.com/SativusCrocus/Egress-Lock">GitHub <span>↗</span></a>
 </nav></header>
 <main>
 <section class="hero">
-<div>
-<small><i></i> LOCAL SIMULATOR</small>
-<h1>See what leaves<br>your <em>container.</em></h1>
-<p>Compare outbound rules before you merge. Spot new destinations, metadata probes and potential NAT costs.</p>
-<div class="bar"><button class="primary" id="edit">Compare policies <span>→</span></button><a href="#guide" class="btn">CLI quick start</a></div>
+<div><small><i></i> NETWORK POLICY &nbsp; / &nbsp; V1</small>
+<h1>Outbound<br>control<em>.</em></h1>
+<p>Review the destinations your containers reach. Compare lockfiles and flag unexpected access before you merge.</p>
+<div class="bar"><button class="primary" id="edit">Compare policies <span>↗</span></button><a href="#guide" class="btn">CLI quick start <span>↓</span></a></div>
 </div>
-<svg class="map" viewBox="0 0 560 350" role="img" aria-label="Illustrative traffic from a workload through three policy layers to an allowed API and a flagged destination">
-<defs>
-<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r=".9" fill="currentColor" opacity=".25"/></pattern>
-<linearGradient id="plate" x2="1" y2=".55"><stop stop-color="#233f50"/><stop offset="1" stop-color="#11242e"/></linearGradient>
-<linearGradient id="top" x2="1" y2=".6"><stop stop-color="#1d766e"/><stop offset="1" stop-color="#12323a"/></linearGradient>
-<radialGradient id="halo"><stop stop-color="#38f5bc" stop-opacity=".22"/><stop offset="1" stop-color="#38f5bc" stop-opacity="0"/></radialGradient>
-<g id="layer"><path d="M-119 0v13q0 6 9 11L-10 80q10 5 20 0l100-56q9-5 9-11V0" fill="#0b1b29"/><path d="M-110 -9 -10 -65q10-5 20 0L110 -9q18 9 0 18L10 65q-10 5-20 0L-110 9q-18-9 0-18Z" fill="url(#plate)"/></g>
-</defs>
-<rect width="560" height="350" fill="url(#dots)"/><ellipse cx="267" cy="180" rx="225" ry="170" fill="url(#halo)"/>
-<g fill="none" stroke-width="2" stroke="currentColor" opacity=".23">
-<path id="in" d="M54 180h38l66 37h68"/><path id="out" d="M320 128h51l98-56h40"/><path id="warn" d="M340 212h52l76 44h40"/></g>
-<g fill="none" stroke-width="3" class="packets"><use href="#in" stroke="#829dff"/><use href="#out" stroke="#49edba"/><use href="#warn" stroke="#ffa866"/></g>
-<g transform="translate(261 218)" stroke="#6387f4"><use href="#layer"/><use href="#layer" y="-42" stroke="#63bcd5"/>
-<g class="float" stroke="#63f4ca"><use href="#layer" y="-84"/><path d="M-110 -93 -10 -149q10-5 20 0L110 -93q18 9 0 18L10 -19q-10 5-20 0L-110 -75q-18-9 0-18Z" fill="url(#top)"/>
-<path d="M-57 -91 0 -114 57 -91Q55 -64 0 -50Q-55 -64 -57 -91Z" fill="#74ffdb"/><path d="M-23 -83h46m-17-11 17 11-17 11" stroke="#114b47" fill="none" stroke-width="6"/></g></g>
-<g fill="#111d2b" stroke-width="1.6"><circle cx="54" cy="180" r="24" stroke="#829dff"/><circle cx="509" cy="72" r="24" stroke="#49edba"/><circle cx="509" cy="256" r="24" stroke="#ffa866"/></g>
-<g fill="none" stroke-width="2.4"><path stroke="#829dff" d="m43 174 11-6 11 6v12l-11 6-11-6Zm0 0 11 6 11-6m-11 6v12"/><path stroke="#49edba" d="m499 72 7 7 13-15"/><path stroke="#ffa866" d="M509 244v14m0 4v4"/></g>
-<g fill="currentColor" text-anchor="middle" font-size="13" font-family="monospace"><text x="54" y="226">worker</text><text x="509" y="118">api:443</text><text x="509" y="302">review</text><text x="261" y="330">egress.lock.json</text></g>
-</svg>
+<img class="assembly" src="assembly.svg" alt="Three animated mechanical layers represent source, policy and outbound traffic.">
 </section>
+<nav class="views" aria-label="Workspace">
+<a href="#review">Policy diff</a><a href="#cost">Cost model</a><a href="#guide">Architecture</a><a href="#plans">Plans</a>
+<small><i></i> LOCAL ONLY</small>
+</nav>
 <section id="review" class="panel">
-<div class="split"><h2>Policy diff</h2><div class="bar"><button id="openEditor">Edit JSON</button><button id="download">Export ↓</button></div></div>
+<div class="split"><div><small id="source">SAMPLE / 01</small><h2 id="scenario">S3 traffic</h2></div><div class="bar"><button id="openEditor">Edit JSON</button><button id="download">Export ↓</button></div></div>
 <div class="tabs" id="samples"><button data-index="0">S3 traffic</button><button data-index="1">Metadata probe</button><button data-index="2">Clean deploy</button></div>
 <div id="summary" aria-live="polite"></div>
+<div class="split toolbar"><h3>Destinations</h3><input type="search" id="search" aria-label="Filter destinations" placeholder="Filter host, process or status…"></div>
 <div class="scroll"><table><thead><tr><th>Change</th><th>Destination</th><th>Transport</th><th>Process</th><th>Review</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="foot" id="caption"></div>
 </section>
@@ -59,14 +45,14 @@
 <label>Pods <output id="podsVal"></output><input id="pods" type="range" min="0" max="2000" value="300"></label>
 <div id="ram"></div><label>Connection attempts per minute <output id="rpmVal"></output><input id="rpm" type="range" min="0" max="6000" value="4800"></label><div id="excess"></div></div>
 </section>
-<section id="guide"><small>02 / ARCHITECTURE</small><h2>From observation to review</h2>
+<section class="panel" id="guide"><small>02 / ARCHITECTURE</small><h2>From observation to review</h2>
 <div class="workflow"><img src="../docs/workflow.svg" alt="Learn from proxy and DNS, seal a sorted policy, then review the diff. At runtime probe capabilities, hydrate rules and evaluate by backend."></div>
 <p>Runtime enforcement is experimental. A failed or missing eBPF load can select a mock engine. Keep independent network controls in place.</p>
-<div class="panel"><div class="split"><h3>CLI quick start</h3><button id="copy">Copy commands</button></div>
+<div class="terminal"><div class="split"><h3>CLI quick start</h3><button id="copy">Copy commands</button></div>
 <div class="tabs" id="commands"><button data-index="0">Build</button><button data-index="1">Compare</button><button data-index="2">Learn</button></div><pre id="code"></pre></div>
 </section>
-<section id="plans"><small>03 / PLAN PREVIEW</small><h2>Explore fleet pricing</h2><p>Illustrative pricing only. No purchase or account creation.</p>
-<div class="panel split"><label>Plan<select id="plan"><option value="0">Local CLI</option><option value="199">Team Fleet</option><option value="799">Enterprise Node</option></select></label>
+<section class="panel" id="plans"><small>03 / PLAN PREVIEW</small><h2>Explore fleet pricing</h2><p>Illustrative pricing only. No purchase or account creation.</p>
+<div class="well split"><label>Plan<select id="plan"><option value="0">Local CLI</option><option value="199">Team Fleet</option><option value="799">Enterprise Node</option></select></label>
 <label>Billing<select id="cycle"><option value="1">Monthly</option><option value="12">Annual · 20% off</option></select></label><h3 id="total"></h3></div></section>
 <footer>Egress Lock &nbsp; / &nbsp; Local policy simulator <a href="#">Back to top ↑</a></footer>
 </main>

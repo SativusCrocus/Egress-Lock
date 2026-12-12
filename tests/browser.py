@@ -32,12 +32,17 @@ with sync_playwright() as pw:
         p.wait_for_function('document.querySelector("#next").value.includes("s3.")')
         p.click('#apply')
         assert 'Check NAT' in p.inner_text('#rows')
+        p.fill('#search', 's3')
+        assert p.locator('#rows tr').count() == 1
+        p.click('.views a[href="#cost"]')
         p.fill('#rate', '12.50')
         assert p.inner_text('#monthly') == '$2,700'
+        p.click('.views a[href="#plans"]')
         p.select_option('#plan', '199')
         p.select_option('#cycle', '12')
         assert '$1,910.4' in p.inner_text('#total')
         p.click('#theme')
+        p.click('.views a[href="#guide"]')
         p.click('#commands button:nth-child(2)')
         assert 'diff' in p.inner_text('#code')
         print(errors)

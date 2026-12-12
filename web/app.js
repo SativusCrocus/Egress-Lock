@@ -80,17 +80,31 @@ function render(base,next,index=-1) {
     div.append(num,title);
     $("summary").append(div);
   }
-  $("rows").replaceChildren();
-  for(const r of rows.slice(0,500)) {
-    const tr=$("rows").insertRow();
-    for(const val of [r.change,r.host,r.transport,r.binary,r.note]) tr.insertCell().textContent=val;
-    tr.cells[0].className=r.change.toLowerCase();
-    if(r.nat)tr.cells[4].className="warn";
-  }
-  $("caption").textContent=(index<0?"Local input":"Sample data")+" · "+rows.length+" rows"+(rows.length>500?" (showing 500)":"")+" · Endpoint comparison only. Review limits and defaults separately.";
+  $("source").textContent=index<0?"LOCAL INPUT":"SAMPLE / 0"+(index+1);
+  $("scenario").textContent=index<0?"Custom policy":$("samples").children[index].textContent;
+  $("search").value="";
+  showRows(rows);
   report={source:index<0?"local":"sample",rows};
   selectTab("samples",index);
 }
+function showRows(rows) {
+  const query=$("search").value.toLowerCase().trim();
+  const visible=rows.filter(r=>[r.change,r.host,r.transport,r.binary,r.note].some(v=>v.toLowerCase().includes(query)));
+  $("rows").replaceChildren();
+  const labels=["Change","Destination","Transport","Process","Review"];
+  for(const r of visible.slice(0,500)) {
+    const tr=$("rows").insertRow();
+    [r.change,r.host,r.transport,r.binary,r.note].forEach((value,i)=>{
+      const td=tr.insertCell();
+      td.setAttribute("data-label",labels[i]);
+      td.textContent=value;
+    });
+    tr.cells[0].className=r.change.toLowerCase();
+    if(r.nat)tr.cells[4].className="warn";
+  }
+  $("caption").textContent=(visible.length?Math.min(500,visible.length)+" of "+rows.length+" rows":"No destinations found")+" · Export includes all rows. Review limits and defaults separately.";
+}
+$("search").oninput=()=>showRows(report.rows);
 function sample(i) {
   const [a,b]=samples[i];
   $("base").value=JSON.stringify(a,null,2);
@@ -106,6 +120,8 @@ $("apply").onclick=()=>{
     indexPolicy(base);
     render(base,parseCandidate($("next").value,base));
     $("editor").close();
+    location.hash="review";
+    switchView();
     $("review").scrollIntoView();
   } catch(e) { $("error").textContent=e.message; }
 };
@@ -151,12 +167,24 @@ $("copy").onclick=async()=>{
   catch {window.getSelection().selectAllChildren($("code"));$("copy").textContent="Selected · copy manually"}
 };
 function theme(light){
-  document.documentElement.classList.toggle("light",light);
+  document.documentElement.classList.toggle("dark",!light);
   $("theme").textContent=light?"☾":"☼";
   try{localStorage.setItem("appearance",light?"light":"dark")}catch{}
 }
 $("theme").onclick=()=>theme(!document.documentElement.classList.contains("light"));
-try{theme(localStorage.getItem("appearance")==="light")}catch{}
+try{theme(localStorage.getItem("appearance")!=="dark")}catch{}
 sample(0);
 showCommand(0);
 calculate();
+
+function switchView() {
+  const views=["review","cost","guide","plans"];
+  const id=views.includes(location.hash.slice(1))?location.hash.slice(1):"review";
+  for(const view of views) {
+    $(view).hidden=view!==id;
+    document.querySelector('.views a[href="#'+view+'"]').setAttribute("aria-current",view===id?"page":"false");
+  }
+  if(location.hash) document.querySelector(".views").scrollIntoView();
+}
+window.addEventListener("hashchange",switchView);
+switchView();
