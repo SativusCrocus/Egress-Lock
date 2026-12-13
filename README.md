@@ -19,7 +19,7 @@ The browser compares endpoint identities locally. It does not load kernel progra
 
 ## Quick start
 
-Use Linux with Go 1.24 or a compatible newer toolchain and Make. Compare two synthetic policies without attaching kernel programs.
+Use Linux with Go 1.26 or a compatible newer toolchain (CI uses Go 1.27.5) and Make. Compare two synthetic policies without attaching kernel programs.
 
 ```sh
 git clone https://github.com/SativusCrocus/Egress-Lock.git
