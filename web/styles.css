@@ -106,3 +106,18 @@ td:before{content:attr(data-label);color:var(--muted);font:13px Arial,sans-serif
 footer{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* Older embedded browsers support grid spacing but omit flex gaps. */
+@supports not (aspect-ratio: 1 / 1) {
+  .bar>*+*,.tabs>*+*,header nav>*+*,.brand svg{margin-right:10px}
+  .bar>*+*,.tabs>*+*{margin-left:10px}
+  @media(min-width:621px){.views a+a{margin-left:32px}}
+}
+#watch svg{margin-right:7px}
+#tour{width:min(1150px,96%);padding:20px;max-height:94vh}
+#tour h2{margin:0;font-size:23px}
+#tour small{color:#ff9158}
+#film{display:block;width:100%;aspect-ratio:16/9;max-height:65vh;background:#0a0a0a;margin:16px 0;border-radius:6px;object-fit:contain}
+#chapters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#chapters button{flex:auto;font:13px monospace;padding:10px}
+#tour a{font-size:14px;color:#ffab7b;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:500px){#tour{padding:12px}#tour h2{font-size:18px}#tour small{display:none}#chapters button{font-size:12px;padding:8px}}

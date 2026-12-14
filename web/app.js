@@ -72,7 +72,7 @@ function render(base,next,index=-1) {
   rows.sort((a,b)=>Number(a.change==="Same")-Number(b.change==="Same"));
   const count=name=>rows.filter(r=>r.change===name).length;
   const warnings=new Set(rows.filter(r=>r.nat).map(r=>r.host)).size;
-  $("summary").replaceChildren();
+  $("summary").textContent="";
   for(const [title,n,cls] of [["Added rules",count("Added"),"added"],["Removed rules",count("Removed"),"removed"],["Metadata probes",probes.length,"probe"],["NAT advisories",warnings,"warn"]]) {
     const div=document.createElement("div"),num=document.createElement("b");
     num.textContent=n;
@@ -90,7 +90,7 @@ function render(base,next,index=-1) {
 function showRows(rows) {
   const query=$("search").value.toLowerCase().trim();
   const visible=rows.filter(r=>[r.change,r.host,r.transport,r.binary,r.note].some(v=>v.toLowerCase().includes(query)));
-  $("rows").replaceChildren();
+  $("rows").textContent="";
   const labels=["Change","Destination","Transport","Process","Review"];
   for(const r of visible.slice(0,500)) {
     const tr=$("rows").insertRow();
@@ -171,7 +171,7 @@ function theme(light){
   $("theme").textContent=light?"☾":"☼";
   try{localStorage.setItem("appearance",light?"light":"dark")}catch{}
 }
-$("theme").onclick=()=>theme(!document.documentElement.classList.contains("light"));
+$("theme").onclick=()=>theme(document.documentElement.classList.contains("dark"));
 try{theme(localStorage.getItem("appearance")!=="dark")}catch{}
 sample(0);
 showCommand(0);
@@ -188,3 +188,20 @@ function switchView() {
 }
 window.addEventListener("hashchange",switchView);
 switchView();
+
+const tour = $("tour");
+const film = $("film");
+function playChapter(seconds) {
+  film.currentTime = seconds;
+  // Native controls stay available if playback requires another gesture.
+  film.play().catch(() => {});
+}
+$("watch").onclick = () => {
+  tour.showModal();
+  playChapter(0);
+};
+$("tourClose").onclick = () => { film.pause(); tour.close(); };
+tour.addEventListener("close", () => film.pause());
+for (const button of $("chapters").children) {
+  button.onclick = () => playChapter(Number(button.dataset.start));
+}

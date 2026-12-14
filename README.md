@@ -1,4 +1,6 @@
-![Egress Lock — review outbound connections in Git](docs/cover.svg)
+[![Watch Egress Lock in action — one-minute product tour](docs/cover.svg)](https://github.com/SativusCrocus/Egress-Lock/raw/refs/heads/main/web/Egress-Lock.mp4)
+
+**[▶ Watch the 60-second walkthrough](https://github.com/SativusCrocus/Egress-Lock/raw/refs/heads/main/web/Egress-Lock.mp4)** · [Chapter guide and transcript](docs/tour.md) · 1080p MP4
 
 Review outbound network access in Git. Capture destinations, seal a JSON lockfile and flag new endpoints before a change ships.
 
@@ -9,7 +11,7 @@ Review outbound network access in Git. Capture destinations, seal a JSON lockfil
 
 ## Local simulator
 
-After downloading the repository, open [web/index.html](web/index.html) in a browser. Keep the `docs` and `web` folders together. No build or account is required.
+After downloading the repository, open [web/index.html](web/index.html) in a browser. Keep the `docs` and `web` folders together. Choose **Watch tour** for chapter playback. No build or account is required.
 
 1. Choose **S3 traffic**, **Metadata probe** or **Clean deploy** to explore a sample.
 2. Choose **Edit JSON** to compare your own policies. Audit events augment the baseline. Raw hostname logs use a best-effort parser that defaults to TCP port 443.

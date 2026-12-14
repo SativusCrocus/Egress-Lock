@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Egress Lock · Policy review</title>
 <link rel="stylesheet" href="styles.css">
 <script defer src="app.js"></script>
@@ -13,14 +13,14 @@
 <a class="brand" href="#"><svg viewBox="0 0 68 48" width="38" height="30" aria-hidden="true"><path d="M24 0h44l-8 12H16Zm-8 18h44l-8 12H8ZM8 36h44l-8 12H0Z" fill="#fa520a"/></svg>Egress Lock</a>
 <a href="#guide" class="navguide">Documentation</a>
 <button id="theme" aria-label="Switch colour theme">☼</button>
-<a class="github" href="https://github.com/SativusCrocus/Egress-Lock">GitHub <span>↗</span></a>
+<a class="github" href="https://github.com/SativusCrocus/Egress-Lock">GitHub <span>→</span></a>
 </nav></header>
 <main>
 <section class="hero">
 <div><small><i></i> NETWORK POLICY &nbsp; / &nbsp; V1</small>
 <h1>Outbound<br>control<em>.</em></h1>
 <p>Review the destinations your containers reach. Compare lockfiles and flag unexpected access before you merge.</p>
-<div class="bar"><button class="primary" id="edit">Compare policies <span>↗</span></button><a href="#guide" class="btn">CLI quick start <span>↓</span></a></div>
+<div class="bar"><button class="primary" id="edit">Compare policies <span>→</span></button><button id="watch" aria-haspopup="dialog"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path fill="currentColor" d="M1 0v12l10-6Z"/></svg> Watch tour · 1 min</button></div>
 </div>
 <img class="assembly" src="assembly.svg" alt="Three animated mechanical layers represent source, policy and outbound traffic.">
 </section>
@@ -60,4 +60,23 @@
 <p>Paste v1 JSON or drop a file into either field. Candidate also accepts JSONL audit events or hostname logs. Files stay in this tab.</p>
 <div class="grid"><div><label for="base">Baseline</label><input aria-label="Baseline file" type="file" id="baseFile"><textarea spellcheck="false" id="base"></textarea></div><div><label for="next">Candidate</label><input aria-label="Candidate file" type="file" id="nextFile"><textarea spellcheck="false" id="next"></textarea></div></div>
 <p id="error" role="alert"></p><button id="apply" class="primary">Review changes →</button></dialog>
+<dialog id="tour" aria-labelledby="tour-title">
+<div class="split">
+<h2 id="tour-title">Egress Lock <small> / PRODUCT TOUR</small></h2>
+<button id="tourClose" aria-label="Close video">Close ×</button>
+</div>
+<video id="film" controls playsinline preload="none" poster="../docs/cover.svg" aria-label="Egress Lock product tour with on-screen explanations and instrumental music">
+<source src="Egress-Lock.mp4" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
+<source src="Egress-Lock.webm" type="video/webm">
+</video>
+<div id="chapters" aria-label="Video chapters">
+<button data-start="0">00:00 Overview</button>
+<button data-start="8">00:08 Compare</button>
+<button data-start="24">00:24 Audit</button>
+<button data-start="34">00:34 Costs</button>
+<button data-start="40">00:40 Architecture</button>
+<button data-start="53">00:53 CLI</button>
+</div>
+<div class="split"><a href="../docs/tour.md">Read the walkthrough</a><a href="Egress-Lock.mp4" download>Download MP4 ↓</a></div>
+</dialog>
 </body></html>

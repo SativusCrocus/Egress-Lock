@@ -13,6 +13,12 @@ with sync_playwright() as pw:
         print(w, errors, p.evaluate('document.documentElement.scrollWidth'), p.inner_text('#summary'))
         assert p.evaluate('document.documentElement.scrollWidth') == w
         assert p.inner_text('#monthly') == '$9,720'
+        p.click('#watch')
+        p.wait_for_function('document.querySelector("#film").readyState >= 2', timeout=15000)
+        p.click('[data-start="40"]')
+        p.wait_for_function('document.querySelector("#film").currentTime >= 40')
+        p.keyboard.press('Escape')
+        p.wait_for_function('document.querySelector("#film").paused')
         p.click('#samples button:nth-child(2)')
         assert 'Probe' in p.inner_text('#rows')
         p.click('#samples button:nth-child(3)')
